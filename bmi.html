@@ -40,7 +40,6 @@
         return weight / (heightM * heightM);
       }
 
-      // BMIから判定を返す関数
       function getJudgment(bmi) 
       {
         let judgment;
@@ -68,22 +67,18 @@
 
       button.addEventListener("click", () => 
       {
-        // 入力欄の値は、そのままだと文字列（string）
         const heightText = document.querySelector("#height").value;
         const weightText = document.querySelector("#weight").value;
 
-        // ① 空欄のまま押されたとき
         if (heightText === "" || weightText === "") {
           result.textContent = "身長と体重の両方に数字を入力してから、もう一度「計算する」を押してください（例：身長 170、体重 65）";
           return;
         }
 
-        // 計算に使うため、文字列を数値（number）に変換する
         const height = Number(heightText);
         const weight = Number(weightText);
         console.log("身長:", height, "体重:", weight);
 
-        // ② 0 やマイナスが入力されたとき
         if (height <= 0 || weight <= 0) {
           result.textContent = "身長と体重は 0 より大きい数字で入力してください（例：身長 170、体重 65）";
           return;
