@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>チームメンバー一覧</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-100 p-8">
+    <h1 class="text-2xl font-bold mb-6">チームメンバー</h1>
+
+    <div id="memberList" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+    <script>
+      const members = [
+        { name: "田中太郎", role: "SLER", comment: "UIにこだわっています" },
+        { name: "田中二郎", role: "SLER", comment: "色づかいと余白が好きです" },
+        { name: "田中三郎", role: "SLER", comment: "バックエンドが得意です" },
+        { name: "田中四郎", role: "元請", comment: "フロントエンドを勉強中です" },
+        { name: "田中五郎丸", role: "SLER", comment: "ユーザー視点を大切に" },
+      ];
+
+      const memberList = document.querySelector("#memberList");
+
+      members.forEach((member) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-lg shadow p-4";
+
+        card.innerHTML = `
+          <h2 class="text-lg font-bold">${member.name}</h2>
+          <p class="text-blue-600 text-sm">${member.role}</p>
+          <p class="text-gray-600 mt-2">${member.comment}</p>
+        `;
+
+        memberList.appendChild(card);
+      });
+    </script>
+  </body>
+</html>
