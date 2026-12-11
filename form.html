@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ユーザー登録フォーム</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white rounded-lg shadow p-8 w-full max-w-md">
+      <h1 class="text-2xl font-bold mb-6">ユーザー登録</h1>
+
+      <form id="signupForm" class="space-y-4" novalidate>
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-700 mb-1"
+            >お名前</label
+          >
+          <input
+            type="text"
+            id="name"
+            required
+            placeholder="山田太郎"
+            class="w-full border border-gray-300 rounded px-3 py-2"
+          />
+          <p id="nameError" class="text-sm text-red-500 mt-1"></p>
+        </div>
+
+        <div>
+          <label
+            for="email"
+            class="block text-sm font-medium text-gray-700 mb-1"
+            >メールアドレス</label
+          >
+          <input
+            type="email"
+            id="email"
+            required
+            placeholder="example@mail.com"
+            class="w-full border border-gray-300 rounded px-3 py-2"
+          />
+          <p id="emailError" class="text-sm text-red-500 mt-1"></p>
+        </div>
+
+        <div>
+          <label
+            for="password"
+            class="block text-sm font-medium text-gray-700 mb-1"
+            >パスワード(8文字以上)</label
+          >
+          <input
+            type="password"
+            id="password"
+            required
+            class="w-full border border-gray-300 rounded px-3 py-2"
+          />
+          <p id="passwordError" class="text-sm text-red-500 mt-1"></p>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-2">
+            <input type="checkbox" id="agree" required />
+            <label for="agree" class="text-sm text-gray-700"
+              >利用規約に同意する</label
+            >
+          </div>
+          <p id="agreeError" class="text-sm text-red-500 mt-1"></p>
+        </div>
+
+        <p id="result" class="text-sm font-medium text-green-600"></p>
+
+        <button
+          type="submit"
+          class="w-full bg-blue-600 text-white font-bold py-2 rounded hover:bg-blue-700 transition"
+        >
+          登録する
+        </button>
+      </form>
+    </div>
+
+    <script>
+      const form = document.querySelector("#signupForm");
+      const result = document.querySelector("#result");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const name = document.querySelector("#name").value;
+        const email = document.querySelector("#email").value;
+        const password = document.querySelector("#password").value;
+        const agree = document.querySelector("#agree").checked;
+
+        const nameError = document.querySelector("#nameError");
+        const emailError = document.querySelector("#emailError");
+        const passwordError = document.querySelector("#passwordError");
+        const agreeError = document.querySelector("#agreeError");
+
+        nameError.textContent = "";
+        emailError.textContent = "";
+        passwordError.textContent = "";
+        agreeError.textContent = "";
+        result.textContent = "";
+
+        let hasError = false;
+
+        if (name === "") {
+          nameError.textContent = "お名前を入力してください";
+          hasError = true;
+        }
+        if (email === "") {
+          emailError.textContent = "メールアドレスを入力してください";
+          hasError = true;
+        }
+        if (password === "") {
+          passwordError.textContent = "パスワードを入力してください";
+          hasError = true;
+        } else if (password.length < 8) {
+          passwordError.textContent = "パスワードは8文字以上で入力してください";
+          hasError = true;
+        }
+        if (!agree) {
+          agreeError.textContent = "利用規約に同意してください";
+          hasError = true;
+        }
+
+        if (hasError) {
+          return;
+        }
+
+        result.textContent = "登録完了!ようこそ、" + name + " さん!";
+      });
+    </script>
+  </body>
+</html>
